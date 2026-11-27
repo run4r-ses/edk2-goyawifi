@@ -26,10 +26,18 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            gcc-arm-linux-gnueabi \
+            gcc-9-arm-linux-gnueabi \
+            g++-9-arm-linux-gnueabi \
             uuid-dev \
             python3 \
             build-essential
+
+          # Set GCC 9 as the default arm-linux-gnueabi-gcc
+          sudo update-alternatives --install /usr/bin/arm-linux-gnueabi-gcc arm-linux-gnueabi-gcc /usr/bin/arm-linux-gnueabi-gcc-9 100
+          sudo update-alternatives --install /usr/bin/arm-linux-gnueabi-g++ arm-linux-gnueabi-g++ /usr/bin/arm-linux-gnueabi-g++-9 100
+
+          # Verify active version
+          arm-linux-gnueabi-gcc --version
 
       - name: Cache EDK2 workspace / build artifacts
         uses: actions/cache@v4
