@@ -14,7 +14,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -26,17 +26,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            gcc-9-arm-linux-gnueabi \
-            g++-9-arm-linux-gnueabi \
+            gcc-arm-linux-gnueabi \
+            g++-arm-linux-gnueabi \
             uuid-dev \
             python3 \
             build-essential
 
-          # Set GCC 9 as the default arm-linux-gnueabi-gcc
-          sudo update-alternatives --install /usr/bin/arm-linux-gnueabi-gcc arm-linux-gnueabi-gcc /usr/bin/arm-linux-gnueabi-gcc-9 100
-          sudo update-alternatives --install /usr/bin/arm-linux-gnueabi-g++ arm-linux-gnueabi-g++ /usr/bin/arm-linux-gnueabi-g++-9 100
-
-          # Verify active version
+          # Verify active version (should be 13.x)
           arm-linux-gnueabi-gcc --version
 
       - name: Cache EDK2 workspace / build artifacts
