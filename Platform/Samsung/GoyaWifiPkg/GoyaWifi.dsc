@@ -25,7 +25,7 @@
   GCC:RELEASE_*_*_CC_FLAGS       = -DMDEPKG_NDEBUG
   GCC:*_*_*_CC_FLAGS             = -DDISABLE_NEW_DEPRECATED_INTERFACES
   # Cortex-A9: no generic timer, no virtualization extensions
-  GCC:*_*_ARM_CC_FLAGS           = -mtune=cortex-a9
+  GCC:*_*_ARM_CC_FLAGS           = -mtune=cortex-a9 -fno-stack-protector
 
 [BuildOptions.common.EDKII.DXE_CORE,BuildOptions.common.EDKII.DXE_DRIVER,BuildOptions.common.EDKII.UEFI_DRIVER,BuildOptions.common.EDKII.UEFI_APPLICATION]
   GCC:*_*_*_DLINK_FLAGS = -z common-page-size=0x1000
